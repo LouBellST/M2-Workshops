@@ -1,0 +1,14 @@
+1. Les directories portent le nom des technos qu'ils contiennent alors qu'ils devraient plûtot décrire le rôle de ce qu'ils contiennent (ex: ejs -> views, css -> style, etc.)
+
+2.
+
+3. Update workshop
+T1_1 Créer une page /workshop/edit/:name permettant de modifier le nom et/ou la descritpion d'un workshop;
+T1_2 implémenter la fonction updateWorkshop dans inMemoryWorkshop.js;
+T1_3 implémenter app.post('/update-workshop', ...) dans index.js en appelant la fonction créée plus tôt;
+T1_4 Rajouter un bouton pour chaque workshop dans la liste des workshop qui redirige vers la page /update-workshop
+
+4. Remove workshop
+T2_1 ajouter un bouton delete à coté de chaque workshop 
+T2_2 implémenter la fonction removeWorkshopByName dans inMemoryWorkshop.js;
+T2_3 implémenter app.delete('/remove-workshop', ...) dans index.js en appelant la fonction créée plus tôt;

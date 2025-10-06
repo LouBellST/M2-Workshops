@@ -44,6 +44,16 @@ repository.init().then(() => {
         })
         .catch(e =>res.send(e.message))
     })
+
+    app.get('/workshop/edit/:name', function (req, res) {
+        const workshopName = req.params.name
+        repository.getWorkshopByName(workshopName)
+        .then(workshop => {
+            res.render('edit', { workshop: workshop })
+        })
+        .catch(e =>ejs.send(e.message))
+    })
+
     
     app.get('/workshop/:name', function (req, res) {
         const workshopName = req.params.name
@@ -53,14 +63,32 @@ repository.init().then(() => {
         })
         .catch(e =>ejs.send(e.message))
     })
-    
-    app.post('/remove-workshop', function (req, res) {
-        res.status(500).send("TODO")
+
+    app.post('/workshop/delete/:name', function (req, res) {
+        const name = req.params.name
+        repository.removeWorkshopByName(name)
+            .then(() => {
+                repository.getWorkshopList()
+                    .then(() => {
+                        res.redirect('/');
+                    })
+            })
+            .catch(e => res.send(e.message))
     })
     
     app.post('/update-workshop', function(req, res) {
-        res.status(500).send("TODO")
+        const oldName = req.body.oldName
+        const name = req.body.name
+        const description = req.body.description
+        repository.updateWorkshop(oldName, name, description).then(() => {
+            repository.getWorkshopList()
+            .then(() => {
+                res.redirect('/');
+            })
+        })
+        .catch(e => res.send(e.message))
     })
+
     
     app.listen(3000, function () {
       console.log('Workshop app listening on port 3000!')
